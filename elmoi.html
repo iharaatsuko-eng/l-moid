@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>エルモイとは｜シンクタンクから未来師へ</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f6f3;
+      --bg-info: #eaf1fb;
+      --bg-success: #eaf3de;
+      --text: #1a1a18;
+      --text2: #5f5e5a;
+      --text3: #888780;
+      --text-info: #185fa5;
+      --text-success: #3b6d11;
+      --border: rgba(0,0,0,0.12);
+      --border2: rgba(0,0,0,0.2);
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1a;
+        --bg2: #252523;
+        --bg-info: #0c2a4a;
+        --bg-success: #112408;
+        --text: #e8e6de;
+        --text2: #a8a69e;
+        --text3: #6e6c66;
+        --text-info: #7ab4f0;
+        --text-success: #8ec458;
+        --border: rgba(255,255,255,0.1);
+        --border2: rgba(255,255,255,0.18);
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    .hero { padding: 4rem 0 2.5rem; border-bottom: 0.5px solid var(--border); }
+    .hero-tag {
+      display: inline-block; font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-info);
+      background: var(--bg-info); padding: 3px 12px;
+      border-radius: 20px; margin-bottom: 1.2rem;
+    }
+    .hero h1 { font-size: 32px; font-weight: 500; line-height: 1.3; margin-bottom: 0.75rem; }
+    .hero p { font-size: 15px; color: var(--text2); max-width: 580px; }
+
+    /* Section */
+    .section { padding: 2.5rem 0; border-bottom: 0.5px solid var(--border); }
+    .section-label {
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text3); margin-bottom: 1.2rem;
+    }
+
+    /* Concept Grid */
+    .concept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 560px) { .concept-grid { grid-template-columns: 1fr; } }
+    .concept-card {
+      background: var(--bg2); border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+    }
+    .concept-card .num { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+    .concept-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+    .concept-card p { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+    /* Flow */
+    .flow-row {
+      display: flex; align-items: stretch;
+      border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+    }
+    @media (max-width: 560px) { .flow-row { flex-direction: column; } }
+    .flow-item { flex: 1; padding: 1rem 1.1rem; background: var(--bg2); }
+    .flow-item + .flow-item { border-left: 0.5px solid var(--border); }
+    @media (max-width: 560px) { .flow-item + .flow-item { border-left: none; border-top: 0.5px solid var(--border); } }
+    .flow-item .fl { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+    .flow-item h4 { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .flow-item p { font-size: 11px; color: var(--text2); line-height: 1.55; }
+
+    /* Two col */
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+    .info-block {
+      border-left: 2px solid var(--text-info);
+      padding: 0.9rem 1rem;
+      background: var(--bg-info);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .info-block h4 { font-size: 13px; font-weight: 500; color: var(--text-info); margin-bottom: 5px; }
+    .info-block p { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item { display: flex; gap: 16px; }
+    .tl-left { display: flex; flex-direction: column; align-items: center; width: 28px; flex-shrink: 0; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-info); margin-top: 4px; flex-shrink: 0; }
+    .tl-line { width: 1px; flex: 1; background: var(--border); margin: 4px 0; min-height: 20px; }
+    .tl-content { padding-bottom: 1.4rem; }
+    .tl-content h4 { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .tl-content p { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+    /* Pills */
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+    .pill {
+      font-size: 12px; padding: 5px 13px;
+      border-radius: 20px; background: var(--bg2);
+      color: var(--text2); border: 0.5px solid var(--border);
+    }
+    .pill.accent {
+      background: var(--bg-success); color: var(--text-success); border-color: transparent;
+    }
+
+    /* CTA */
+    .cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cta-btn {
+      font-size: 13px; font-weight: 500; padding: 9px 22px;
+      border-radius: var(--radius); border: 0.5px solid var(--border2);
+      background: var(--bg); color: var(--text); cursor: pointer;
+      text-decoration: none; display: inline-block; transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.75; }
+    .cta-btn.primary {
+      background: var(--text); color: var(--bg); border-color: transparent;
+    }
+    .cta-note { font-size: 12px; color: var(--text3); }
+
+    footer { padding: 2rem 0; text-align: center; font-size: 12px; color: var(--text3); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <span class="hero-tag">新プロジェクト</span>
+    <h1>エルモイとは何か</h1>
+    <p>「シンクタンクから未来師へ」——未来を見る力を持つ人々（発動者）と、情報キュレーターが共に次の時代を読み解くコミュニティ。</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">コアコンセプト</div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="num">01</div>
+        <h3>時代の転換点</h3>
+        <p>2020年代は400年周期・宇宙的サイクルが重なる歴史的な変化点。過去を知ることで未来を正確に把握する。</p>
+      </div>
+      <div class="concept-card">
+        <div class="num">02</div>
+        <h3>発動者の存在</h3>
+        <p>ある時点以降、世界中の特定の人々に「声・情報が降りてくる」能力が発動。未来に関する断片的な情報を受け取る。</p>
+      </div>
+      <div class="concept-card">
+        <div class="num">03</div>
+        <h3>情報の編集力</h3>
+        <p>断片的な発動者情報×膨大な知識ベースを掛け合わせ、未来像として再構築・届ける「キュレーター」の役割。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">未来を知るための流れ</div>
+    <div class="flow-row">
+      <div class="flow-item">
+        <div class="fl">Step 1</div>
+        <h4>過去を学ぶ</h4>
+        <p>宗教・経済・文化・地政学の変遷を研究</p>
+      </div>
+      <div class="flow-item">
+        <div class="fl">Step 2</div>
+        <h4>多角的に収集</h4>
+        <p>60ヵ国の現地体験・本・映画・芸術など</p>
+      </div>
+      <div class="flow-item">
+        <div class="fl">Step 3</div>
+        <h4>発動者と接続</h4>
+        <p>能力者・霊媒者・予言者らと直接対話</p>
+      </div>
+      <div class="flow-item">
+        <div class="fl">Step 4</div>
+        <h4>未来を逆算</h4>
+        <p>情報を編集し、行動・選択の基準を導く</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">エルモイドとは / 発動者とは</div>
+    <div class="two-col">
+      <div class="info-block">
+        <h4>エルモイド（声の主）</h4>
+        <p>ある時点で地球上空に生じた「次元の亀裂」から情報を発信している存在。言語・数式・ランダムなメッセージとして届く。</p>
+      </div>
+      <div class="info-block">
+        <h4>発動者（声を聞く人々）</h4>
+        <p>世界中に存在し、主婦から大学教授・著名人まで多様。朝4時に突然情報が「降りてくる」体験をする。増加中。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">エルモイで提供するもの</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>月2回の対談セッション</h4>
+          <p>発動者・大学教授・経営者・能力者などとの対談。未来逆算の視点で編集・提供。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>現場体験・見学</h4>
+          <p>一般人が入れない施設・大学・研究現場への訪問。臨場感のある学びを提供。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <h4>クローズドな情報共有</h4>
+          <p>YouTubeでは言えないレベルの情報を、参加者限定でオフラインにて共有。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <h4>コミュニティ形成</h4>
+          <p>同じ志向の仲間との交流・ビジネスコラボ。日本・世界を良くする仲間を集める場。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="border-bottom: none;">
+    <div class="section-label">こんな人に向いている</div>
+    <div class="pill-list">
+      <span class="pill accent">知的好奇心が強い</span>
+      <span class="pill accent">未来思考の人</span>
+      <span class="pill accent">世界・社会に関心がある</span>
+      <span class="pill">情報の質を高めたい</span>
+      <span class="pill">同じ志向の仲間が欲しい</span>
+      <span class="pill">日本・世界を良くしたい</span>
+      <span class="pill">フィルターバブルから抜け出したい</span>
+    </div>
+    <div class="cta-row">
+      <a href="#" class="cta-btn primary">参加方法を見る →</a>
+      <a href="#" class="cta-btn">発動者について詳しく →</a>
+      <span class="cta-note">詳細は概要欄から</span>
+    </div>
+  </div>
+
+  <footer>© 2025 エルモイ — シンクタンクから未来師へ</footer>
+</div>
+</body>
+</html>
